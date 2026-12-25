@@ -39,6 +39,12 @@ updates:
       # 决定迁移时删掉这条 ignore（PR #4 已按此原因关闭，可 reopen 或重做）。
       - dependency-name: "window_manager"
         versions: [">=0.6.0"]
+      # screen_retriever 0.3.0 起同样切到 nativeapi，且 window_manager 0.5.2
+      # 硬依赖 ^0.2.2；单独抬它只会把 window_manager 一起拽到 0.7.x（需要
+      # Dart 3.14 / Flutter 3.50，当前固定 3.47.5 解不出来）。与 window_manager
+      # 一起冻结，迁移时两条 ignore 一并删掉。
+      - dependency-name: "screen_retriever"
+        versions: [">=0.3.0"]
     groups:
       # 只给 patch 合组（自动合并的那批）；minor / major 各开各的 PR——
       # 某个包升不上去（比如 window_manager 0.6.0 要改 API）时不会拖住同组的其他包，
